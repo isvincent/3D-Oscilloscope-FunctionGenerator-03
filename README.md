@@ -1,6 +1,6 @@
 # ⚡ 函數波產生器 × 示波器 3D 互動語音實驗室
 
-![預覽圖](assets/preview.svg)
+![預覽圖](preview.svg)
 
 一個在瀏覽器中執行的 **3D 物理實驗室**，以中文語音帶領高一學生認識「函數波產生器」與「示波器」的介面、操作與讀數方法，並延伸到聲音、頻譜與 **李賽氏圖形** 等應用。
 
@@ -52,13 +52,10 @@
 ```
 oscilloscope-3d-lab/
 ├── index.html          # 首頁：版面結構、CDN 函式庫、importmap
-├── css/
-│   └── style.css       # 介面樣式（面板、字幕、儀表板、RWD）
-├── js/
-│   └── main.js         # 主程式：3D 場景、儀器、波形模擬、語音、課程、測驗
-├── assets/
-│   ├── favicon.svg     # 網站圖示
-│   └── preview.svg     # README 預覽圖
+├── style.css           # 介面樣式（面板、字幕、儀表板、RWD）
+├── main.js             # 主程式：3D 場景、儀器、波形模擬、語音、課程、測驗
+├── favicon.svg         # 網站圖示
+├── preview.svg         # README 預覽圖
 ├── .nojekyll           # 讓 GitHub Pages 直接提供靜態檔案
 ├── .gitignore
 ├── LICENSE
