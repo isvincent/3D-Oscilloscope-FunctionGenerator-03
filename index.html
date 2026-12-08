@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+<title>示波器 3D 實驗室</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="description" content="高一物理：函數波產生器與示波器的 3D 互動語音教學（介面介紹、操作步驟、李賽氏圖形）">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tone@14.8.49/build/Tone.js"></script>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="c" tabindex="0"></canvas>
+
+<div id="top">
+  <div class="title glass">⚡ 函數波產生器 × 示波器 3D 實驗室<small>高一物理 · 語音互動教學</small></div>
+  <div class="sp"></div>
+  <div class="tb">
+    <button class="ib" id="bHome" title="回到全景">🏠<span class="t"> 全景</span></button>
+    <button class="ib on" id="bVoice" title="語音導覽開關">🗣️<span class="t"> 語音</span></button>
+    <button class="ib" id="bSound" title="讓產生器的訊號從喇叭發出聲音">🎵<span class="t"> 聲音</span></button>
+    <button class="ib on" id="bHud" title="數據儀表板">📊<span class="t"> 儀表</span></button>
+    <button class="ib on" id="bPanel" title="控制面板">☰<span class="t"> 面板</span></button>
+  </div>
+</div>
+
+<div id="hud" class="glass"></div>
+
+<div id="panel" class="glass">
+  <div class="tabs">
+    <button data-tab="lesson" class="on">📘 課程</button>
+    <button data-tab="gen">〰️ 產生器</button>
+    <button data-tab="scope">📺 示波器</button>
+    <button data-tab="quiz">✅ 測驗</button>
+  </div>
+  <div class="tabc on" id="tab-lesson"></div>
+  <div class="tabc" id="tab-gen"></div>
+  <div class="tabc" id="tab-scope"></div>
+  <div class="tabc" id="tab-quiz"></div>
+</div>
+
+<div id="sub" class="glass">
+  <div class="who"><span id="who">👩‍🏫 陳老師</span><span class="stt" id="stepTitle"></span></div>
+  <div class="txt" id="subTxt">點擊「開始語音導覽」，或自由探索實驗室。</div>
+  <div class="ctl">
+    <button id="bPrev" title="上一步">⏮</button>
+    <button id="bPlay" class="main" title="播放 / 暫停">▶ 播放</button>
+    <button id="bNext" title="下一步">⏭</button>
+    <div class="prog"><i id="progBar"></i></div>
+    <span class="num" id="stepNum">0 / 0</span>
+  </div>
+</div>
+
+<div id="pop" class="glass">
+  <div class="hd"><b id="popName">旋鈕</b><button id="popX" aria-label="關閉">✕</button></div>
+  <p id="popDesc"></p>
+  <div class="ctl"><button id="popM">−</button><span class="val" id="popVal">—</span><button id="popP">＋</button></div>
+</div>
+<div id="toast" class="glass"></div>
+<div id="tip"></div>
+<div id="hl"></div>
+
+<div id="start">
+  <div class="card glass">
+    <svg class="wave" viewBox="0 0 300 46" width="300"><path id="startWave" fill="none" stroke="#ffd84d" stroke-width="3" stroke-linecap="round"/><path id="startWave2" fill="none" stroke="#4de1ff" stroke-width="2" opacity=".8" stroke-linecap="round"/></svg>
+    <h1>函數波產生器 <span>×</span> 示波器</h1>
+    <p class="sub">走進 3D 物理實驗室，跟著陳老師一步步認識儀器介面、學會操作讀數，<br>最後親手畫出美麗的李賽氏圖形！</p>
+    <ul>
+      <li>🖱️ 桌機：左鍵拖曳旋轉、滾輪縮放、右鍵平移；📱 手機：單指旋轉、雙指縮放</li>
+      <li>👆 點擊旋鈕、按鍵可以實際操作；點擊老師、同學、推車、門、風扇都有互動</li>
+      <li>🗣️ 全程中文語音講解；🎵 開啟「聲音」可聽見訊號的音調</li>
+    </ul>
+    <div class="btns">
+      <button class="main" id="bStartTour" disabled>▶ 開始語音導覽</button>
+      <button id="bStartFree" disabled>🔍 自由探索</button>
+    </div>
+    <div id="loadmsg">正在建置實驗室…</div>
+  </div>
+</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

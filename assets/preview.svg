@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1b2c"/><stop offset="1" stop-color="#173452"/></linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="1200" height="520" fill="url(#bg)"/>
+  <text x="60" y="110" fill="#fff" font-size="52" font-weight="900">函數波產生器 × 示波器</text>
+  <text x="60" y="165" fill="#ffd84d" font-size="34" font-weight="700">3D 互動語音實驗室</text>
+  <text x="60" y="225" fill="#9fb0c2" font-size="24">高一物理 · 介面介紹 · 操作讀數 · 李賽氏圖形</text>
+  <g fill="#cfe0f0" font-size="22">
+    <text x="60" y="300">▸ Three.js 擬真 3D 實驗室與儀器</text>
+    <text x="60" y="345">▸ 中文語音講解 34 步驟</text>
+    <text x="60" y="390">▸ Tone.js 聽見訊號頻率</text>
+    <text x="60" y="435">▸ 桌機 / 手機皆可操作</text>
+  </g>
+  <rect x="660" y="70" width="480" height="384" rx="18" fill="#d9dee3"/>
+  <rect x="684" y="94" width="432" height="336" rx="8" fill="#06120d"/>
+  <g stroke="#2a4a3c" stroke-width="1">
+    <path d="M727 94v336M770 94v336M813 94v336M856 94v336M900 94v336M943 94v336M986 94v336M1029 94v336M1072 94v336"/>
+    <path d="M684 136h432M684 178h432M684 220h432M684 262h432M684 304h432M684 346h432M684 388h432"/>
+  </g>
+  <path filter="url(#glow)" fill="none" stroke="#9dff6a" stroke-width="3" d="M900 262 C 960 140, 1050 160, 1010 262 S 850 390, 790 262 S 840 140, 900 262 S 1010 380, 1010 262"/>
+  <path filter="url(#glow)" fill="none" stroke="#ffe14d" stroke-width="3" d="M684 300 C 720 200, 760 200, 790 300 S 860 400, 900 300 S 970 200, 1010 300 S 1080 400, 1116 300"/>
+</svg>
