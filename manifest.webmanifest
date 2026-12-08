@@ -1,0 +1,22 @@
+{
+  "name": "函數波產生器 × 示波器 3D 實驗室",
+  "short_name": "示波器實驗室",
+  "description": "高一物理：函數波產生器與示波器的 3D 互動語音教學（介面介紹、操作步驟、李賽氏圖形）",
+  "lang": "zh-Hant-TW",
+  "dir": "ltr",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#0d1620",
+  "theme_color": "#0d1620",
+  "categories": ["education", "science"],
+  "icons": [
+    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "assets/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

@@ -2,9 +2,24 @@
 <html lang="zh-Hant-TW">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>示波器 3D 實驗室</title>
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<!-- PWA -->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0d1620">
+<meta name="color-scheme" content="dark">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="示波器實驗室">
+<meta name="application-name" content="示波器實驗室">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icons/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<!-- 社群分享 -->
+<meta property="og:title" content="函數波產生器 × 示波器 3D 實驗室">
+<meta property="og:description" content="高一物理 3D 互動語音教學：介面介紹、操作讀數、李賽氏圖形">
+<meta property="og:type" content="website">
 <meta name="description" content="高一物理：函數波產生器與示波器的 3D 互動語音教學（介面介紹、操作步驟、李賽氏圖形）">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,7 +32,7 @@
   "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
 } }
 </script>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <canvas id="c" tabindex="0"></canvas>
@@ -31,6 +46,8 @@
     <button class="ib" id="bSound" title="讓產生器的訊號從喇叭發出聲音">🎵<span class="t"> 聲音</span></button>
     <button class="ib on" id="bHud" title="數據儀表板">📊<span class="t"> 儀表</span></button>
     <button class="ib on" id="bPanel" title="控制面板">☰<span class="t"> 面板</span></button>
+    <button class="ib" id="bFull" title="全螢幕">⛶<span class="t"> 全螢幕</span></button>
+    <button class="ib" id="bInstall" title="安裝為 App" hidden>⬇️<span class="t"> 安裝</span></button>
   </div>
 </div>
 
@@ -67,6 +84,8 @@
   <div class="ctl"><button id="popM">−</button><span class="val" id="popVal">—</span><button id="popP">＋</button></div>
 </div>
 <div id="toast" class="glass"></div>
+<div id="net" class="glass" role="status" aria-live="polite"></div>
+<div id="rotateHint" class="glass">📱 將手機轉為橫向，可看到更完整的實驗室</div>
 <div id="tip"></div>
 <div id="hl"></div>
 
@@ -88,6 +107,7 @@
   </div>
 </div>
 
-<script type="module" src="main.js"></script>
+<script type="module" src="js/main.js"></script>
+<script src="js/pwa.js" defer></script>
 </body>
 </html>

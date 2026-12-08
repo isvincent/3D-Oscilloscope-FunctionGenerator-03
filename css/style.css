@@ -122,3 +122,114 @@ input[type=range]{flex:1;min-width:120px;accent-color:var(--acc)}
   #hud{top:58px}
   .only-m{display:inline}
 }
+
+/* =========================================================
+   RWD 強化：安全區域（瀏海 / 動態島）、動態視窗高度、
+   平板、手機直 / 橫向、大螢幕、觸控、減少動態、PWA 獨立視窗
+   ========================================================= */
+:root{
+  --sat:env(safe-area-inset-top,0px); --sar:env(safe-area-inset-right,0px);
+  --sab:env(safe-area-inset-bottom,0px); --sal:env(safe-area-inset-left,0px);
+}
+html,body{height:100%;height:100dvh;overscroll-behavior:none}
+#c{height:100%;height:100dvh}
+#top{top:calc(10px + var(--sat));left:calc(10px + var(--sal));right:calc(10px + var(--sar))}
+#panel{top:calc(62px + var(--sat));right:calc(10px + var(--sar));bottom:calc(10px + var(--sab))}
+#hud{top:calc(62px + var(--sat));left:calc(10px + var(--sal));max-height:calc(100dvh - 240px - var(--sat) - var(--sab));overflow:auto}
+#sub{bottom:calc(12px + var(--sab))}
+#toast{top:calc(64px + var(--sat))}
+#start{padding:calc(20px + var(--sat)) calc(20px + var(--sar)) calc(20px + var(--sab)) calc(20px + var(--sal));overflow:auto}
+#start .card{margin:auto}
+#start .wave{max-width:100%}
+
+/* 網路狀態 / 更新提示 */
+#net{position:fixed;left:50%;bottom:calc(150px + var(--sab));transform:translateX(-50%);z-index:9;padding:8px 14px;font-size:13px;display:none;align-items:center;gap:10px;max-width:calc(100% - 20px)}
+#net.show{display:flex}
+#net button{padding:4px 10px;border-radius:8px;background:var(--acc);color:#1b1b1b;font-weight:700;font-size:13px}
+#rotateHint{display:none}
+
+/* 觸控裝置：放大可點擊範圍（至少 40px） */
+@media (pointer:coarse){
+  .ib{min-height:40px;min-width:40px}
+  .tabs button{padding:12px 4px}
+  .st{padding:9px 10px}
+  .seg button,.mini{padding:7px 11px}
+  #sub .ctl button{padding:8px 13px}
+  input[type=range]{height:28px}
+}
+
+/* 平板（直向）：面板改為底部抽屜 */
+@media (max-width:900px){
+  #panel{left:calc(8px + var(--sal));right:calc(8px + var(--sar));bottom:calc(150px + var(--sab));max-height:calc(100dvh - 230px - var(--sat) - var(--sab))}
+}
+
+/* 手機 */
+@media (max-width:640px){
+  #top{top:calc(8px + var(--sat));left:calc(8px + var(--sal));right:calc(8px + var(--sar));gap:6px}
+  .tb{gap:4px}
+  #hud{top:calc(56px + var(--sat));left:calc(8px + var(--sal));width:min(228px,calc(100% - 16px))}
+  #sub{width:calc(100% - 16px);bottom:calc(8px + var(--sab));padding:8px 10px}
+  #sub .ctl{gap:4px}
+  #sub .ctl button{padding:7px 10px}
+  #panel{height:auto;max-height:calc(100dvh - 210px - var(--sat) - var(--sab));bottom:calc(140px + var(--sab))}
+  #pop{bottom:calc(150px + var(--sab))}
+  #start .card{padding:20px 16px 18px}
+  #start .sub br{display:none}
+  #start ul{font-size:13px;padding-left:16px}
+  #start .btns button{flex:1 1 140px}
+}
+
+/* 極窄手機（≤ 380px）：標題縮短 */
+@media (max-width:380px){
+  #top .title{max-width:44vw;font-size:12px}
+  .ib{padding:6px 7px;font-size:12.5px}
+  #bFull{display:none}
+}
+
+/* 手機直向提示轉橫向（只在開始畫面關閉後、極窄直向時顯示一次） */
+@media (max-width:480px) and (orientation:portrait){
+  body.started #rotateHint.show{display:block;position:fixed;left:50%;top:calc(58px + var(--sat));transform:translateX(-50%);z-index:7;padding:7px 12px;font-size:12.5px;white-space:nowrap}
+}
+
+/* 手機橫向（高度很矮）：字幕縮小、面板改為右側窄欄 */
+@media (max-height:500px) and (orientation:landscape){
+  #top{top:calc(6px + var(--sat))}
+  #top .title small{display:none}
+  #top .title{font-size:13px;padding:6px 10px}
+  .ib{padding:5px 9px;font-size:13px;min-height:34px}
+  .ib .t{display:none}
+  #hud{top:calc(48px + var(--sat));width:210px;font-size:11px;max-height:calc(100dvh - 170px - var(--sab))}
+  #panel{top:calc(48px + var(--sat));left:auto;right:calc(8px + var(--sar));width:min(320px,42vw);height:auto;bottom:calc(8px + var(--sab));max-height:none}
+  #panel.hide{transform:translateX(calc(100% + 20px))}
+  #sub{left:calc(8px + var(--sal));transform:none;width:calc(58vw - 16px);bottom:calc(6px + var(--sab));padding:6px 10px}
+  #sub .who{font-size:11.5px}
+  #sub .txt{font-size:13.5px;line-height:1.45;margin:2px 0 5px;max-height:2.9em;overflow:auto;min-height:0}
+  #sub .ctl button{padding:4px 9px;font-size:13px}
+  #pop{bottom:auto;top:calc(48px + var(--sat))}
+  #net{bottom:calc(90px + var(--sab))}
+  #start .card{padding:14px 18px}
+  #start .wave{display:none}
+  #start ul{display:none}
+  #start .sub{margin-bottom:10px}
+}
+
+/* 大螢幕（≥ 1600px）：面板加寬、字幕加大 */
+@media (min-width:1600px){
+  #panel{width:400px}
+  #hud{width:300px;font-size:13.5px}
+  #sub{width:min(900px,calc(100% - 460px))}
+  #sub .txt{font-size:18px}
+}
+
+/* 安裝為 App（獨立視窗）時 */
+@media (display-mode:standalone),(display-mode:fullscreen){
+  #bInstall{display:none!important}
+}
+
+/* 使用者偏好減少動態 */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
+}
+
+/* 鍵盤操作焦點 */
+button:focus-visible{outline:2px solid var(--acc2);outline-offset:2px}

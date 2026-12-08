@@ -1,10 +1,10 @@
 # ⚡ 函數波產生器 × 示波器 3D 互動語音實驗室
 
-![預覽圖](preview.svg)
+![預覽圖](assets/preview.svg)
 
 一個在瀏覽器中執行的 **3D 物理實驗室**，以中文語音帶領高一學生認識「函數波產生器」與「示波器」的介面、操作與讀數方法，並延伸到聲音、頻譜與 **李賽氏圖形** 等應用。
 
-> 對象：高中一年級物理 ｜ 形式：3D 互動 + 語音講解 + 隨堂測驗 ｜ 免安裝、免建置
+> 對象：高中一年級物理 ｜ 形式：3D 互動 + 語音講解 + 隨堂測驗 ｜ 免建置 ｜ 📱 RWD 響應式 ｜ 📲 PWA 可安裝、可離線
 
 ---
 
@@ -20,6 +20,8 @@
 | 🗣️ 語音教學 | Web Speech API 中文語音，34 個步驟、7 個章節，字幕同步顯示 |
 | 🎵 聲音 | Tone.js 將產生器訊號即時輸出為聲音，可聽見頻率、振幅與波形差異 |
 | ✅ 測驗 | 7 題選擇題，作答後立即語音解析 |
+| 📱 RWD | 桌機、平板、手機直 / 橫向自動調整版面；支援瀏海與動態島安全區域 |
+| 📲 PWA | 可「安裝」到桌面或手機主畫面，以全螢幕 App 開啟；首次載入後可離線使用 |
 
 ## 📚 課程章節
 
@@ -51,16 +53,48 @@
 
 ```
 oscilloscope-3d-lab/
-├── index.html          # 首頁：版面結構、CDN 函式庫、importmap
-├── style.css           # 介面樣式（面板、字幕、儀表板、RWD）
-├── main.js             # 主程式：3D 場景、儀器、波形模擬、語音、課程、測驗
-├── favicon.svg         # 網站圖示
-├── preview.svg         # README 預覽圖
-├── .nojekyll           # 讓 GitHub Pages 直接提供靜態檔案
+├── index.html               # 首頁：版面結構、CDN 函式庫、importmap、PWA 標籤
+├── manifest.webmanifest     # PWA 設定：名稱、圖示、主題色、全螢幕顯示
+├── sw.js                    # Service Worker：離線快取（須放在根目錄）
+├── css/
+│   └── style.css            # 介面樣式與 RWD 響應式規則
+├── js/
+│   ├── main.js              # 主程式：3D 場景、儀器、波形模擬、語音、課程、測驗
+│   └── pwa.js               # PWA 輔助：註冊 SW、安裝按鈕、全螢幕、離線提示
+├── assets/
+│   ├── favicon.svg          # 網站圖示（向量）
+│   ├── preview.svg          # README 預覽圖
+│   └── icons/
+│       ├── icon-192.png             # App 圖示 192×192
+│       ├── icon-512.png             # App 圖示 512×512
+│       ├── icon-maskable-512.png    # Android 自適應圖示（maskable）
+│       └── apple-touch-icon.png     # iOS 主畫面圖示 180×180
+├── .nojekyll                # 讓 GitHub Pages 直接提供靜態檔案
 ├── .gitignore
 ├── LICENSE
 └── README.md
 ```
+
+## 📱 響應式設計（RWD）
+
+| 裝置 / 寬度 | 版面 |
+|---|---|
+| 大螢幕 ≥ 1600px | 控制面板與字幕加寬、字體放大 |
+| 桌機 901–1599px | 左側儀表板、右側控制面板、底部字幕 |
+| 平板 ≤ 900px | 控制面板改為底部抽屜，預設收合 |
+| 手機 ≤ 640px | 按鈕只顯示圖示、儀表板預設收合、字幕可捲動 |
+| 手機橫向（高度 ≤ 500px） | 字幕移到左下、面板改為右側窄欄，讓 3D 畫面最大化 |
+| 手機直向 ≤ 480px | 進入實驗室時提示可轉橫向 |
+
+另外支援：安全區域（`env(safe-area-inset-*)`）、動態視窗高度（`100dvh`）、觸控裝置放大點擊範圍、`prefers-reduced-motion`、鍵盤焦點外框。
+
+## 📲 PWA（安裝與離線）
+
+- **安裝**：Chrome / Edge 會在右上角出現「⬇️ 安裝」按鈕（或網址列的安裝圖示）；iPhone / iPad 請用 Safari 點「分享 →  加入主畫面」。
+- **離線**：第一次開啟時，Service Worker 會快取網站檔案與 Three.js、GSAP、Tone.js 等 CDN 函式庫；之後沒有網路也能開啟。
+  （語音導覽使用作業系統的語音引擎，離線時是否可用依裝置而定。）
+- **更新**：修改程式後，請將 `sw.js` 第一行的 `VERSION` 改成新版本號（例如 `v1.0.1`），使用者再次開啟時會出現「🔄 有新版本可以使用」提示。
+- PWA 需要 **HTTPS** 或 `localhost` 才會啟用；GitHub Pages 預設即為 HTTPS。
 
 ## 🚀 本機執行
 
@@ -74,14 +108,16 @@ python -m http.server 8000
 npx serve .
 ```
 
-接著開啟 <http://localhost:8000>。
+接著開啟 <http://localhost:8000>（`localhost` 也可以測試 PWA 安裝與離線功能）。
 
 ## 🌐 部署到 GitHub Pages
 
 1. 在 GitHub 建立新的儲存庫，將本資料夾所有檔案上傳（或 `git push`）。
 2. 進入儲存庫 **Settings → Pages**。
 3. **Source** 選擇 `Deploy from a branch`，Branch 選 `main`、資料夾選 `/ (root)`，按 **Save**。
-4. 約一分鐘後即可在 `https://<你的帳號>.github.io/<儲存庫名稱>/` 開啟。
+4. 約一分鐘後即可在 `https://<你的帳號>.github.io/<儲存庫名稱>/` 開啟，並可直接安裝為 App。
+
+> 所有路徑皆為相對路徑，放在子目錄（`/<儲存庫名稱>/`）下也能正常運作。
 
 ```bash
 git init
@@ -107,7 +143,7 @@ git push -u origin main
 ## 💡 使用建議與注意事項
 
 - 建議使用 **Chrome 或 Edge**（Windows 內建中文語音品質較佳）。語音聲線依作業系統而不同。
-- 需要網路連線以載入 CDN 函式庫與字型。
+- 第一次開啟需要網路連線以載入 CDN 函式庫與字型，之後可離線使用。
 - 若關閉「語音」，課程仍會以字幕自動播放。
 - 產生器 B 的「相位差」為教學模擬功能，實際函數波產生器通常無此旋鈕。
 - 本專案的儀器為教學用的通用設計，並非特定廠牌型號。

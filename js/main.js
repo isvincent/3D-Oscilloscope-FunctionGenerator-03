@@ -1613,8 +1613,8 @@ addEventListener('keydown', e => {
 });
 
 buildLessonTab(); buildGenTab(); buildScopeTab(); buildQuizTab();
-if (innerWidth <= 900) { $('#panel').classList.add('hide'); $('#bPanel').classList.remove('on'); }
-if (innerWidth <= 640) { $('#hud').classList.add('hide'); $('#bHud').classList.remove('on'); }
+if (innerWidth <= 900 || innerHeight <= 500) { $('#panel').classList.add('hide'); $('#bPanel').classList.remove('on'); }
+if (innerWidth <= 640 || innerHeight <= 500) { $('#hud').classList.add('hide'); $('#bHud').classList.remove('on'); }
 onStateChange();
 $('#stepNum').textContent = `0 / ${L.length}`;
 
